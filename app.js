@@ -1,4 +1,4 @@
-const API_BASE = localStorage.getItem("anuj_api_url") || ""; // Set your deployed backend URL here, e.g. https://your-api.example.com
+const API_BASE = "https://anuj-ai-backend.onrender.com"; // Set your deployed backend URL here, e.g. https://your-api.example.com
 const $ = (id) => document.getElementById(id);
 const messages = $("messages"), welcome = $("welcome"), promptBox = $("prompt");
 let history = [];
