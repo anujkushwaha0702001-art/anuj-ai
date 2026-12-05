@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14"><title>ANUJ AI — Digital Twin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<main class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">A</div><div><b>ANUJ AI</b><small>PERSONAL DIGITAL TWIN</small></div></div>
+    <div class="profile"><div class="avatar">A</div><div><b>Private workspace</b><small>Personality mode · learning</small></div><span class="online"></span></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="side active">◈ &nbsp; Chat</button>
+    <button class="side" id="profileBtn">⌘ &nbsp; My style profile</button>
+    <div class="side-label">SYSTEM</div>
+    <div class="status"><span class="pulse"></span><div><b>AI core</b><small id="coreStatus">Waiting for backend</small></div></div>
+    <div class="side-foot">YOUR STYLE. YOUR SPACE.<br><span>Private by design*</span></div>
+  </aside>
+  <section class="main">
+    <header><div><small class="eyebrow">PERSONAL CONVERSATION ENGINE</small><h1>Your digital twin<span>.</span></h1></div><div class="header-right"><span class="secure">● PRIVATE MODE</span><button class="iconbtn" id="clearBtn" title="Clear chat">↻</button></div></header>
+    <section class="welcome" id="welcome">
+      <div class="orb"><div class="orbcore">A</div></div>
+      <p class="eyebrow">INITIALIZING PERSONALITY ENGINE</p>
+      <h2>Bol bhai. <span>I'm listening.</span></h2>
+      <p class="sub">A personal AI shaped around your Hinglish, humour and texting rhythm. The more examples you add, the closer the style gets.</p>
+      <div class="suggestions">
+        <button class="suggestion">Yrr aaj ka plan banate hain 😂</button>
+        <button class="suggestion">Explain this like we're friends</button>
+        <button class="suggestion">Give me a brutally honest opinion</button>
+      </div>
+    </section>
+    <div class="messages" id="messages" aria-live="polite"></div>
+    <form id="chatForm" class="composer">
+      <textarea id="prompt" rows="1" placeholder="Type something… (Hinglish is welcome)" required></textarea>
+      <button class="send" type="submit">➤</button>
+      <div class="compose-foot"><span>↳ ANUJ AI adapts to examples you provide</span><span>ENTER to send · SHIFT + ENTER for new line</span></div>
+    </form>
+    <footer>*Private access depends on enabling backend authentication before public deployment.</footer>
+  </section>
+</main>
+<dialog id="profileDialog"><form method="dialog" class="dialogbox"><button class="x">×</button><p class="eyebrow">PERSONALITY CONFIG</p><h2>Your style profile</h2><p>Add examples of your own messages. Avoid sharing private conversations or other people's sensitive information.</p><label for="examples">Your messages / style examples</label><textarea id="examples" placeholder="Example: Yrr bhai kya scene hai 😂&#10;Areyyy ruk, samjhata hu..."></textarea><label for="extra">Anything else the AI should know about your style?</label><textarea id="extra" placeholder="Short replies, casual Hinglish, playful sarcasm…"></textarea><button class="save" id="saveProfile" type="button">Save style locally</button><small id="savedMsg"></small></form></dialog>
+<script src="app.js"></script>
+</body></html>
