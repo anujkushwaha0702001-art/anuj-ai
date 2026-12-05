@@ -18,7 +18,7 @@ async function send(text){
   let token=sessionStorage.getItem("anuj_session")||"";
   if(!token){ token=prompt("Enter your private ANUJ AI password:")||""; if(!token){thinking.textContent="Login cancelled.";return;} sessionStorage.setItem("anuj_session",token); }
   const profile=JSON.parse(localStorage.getItem("anuj_profile")||"{}");
-  const res=await fetch(API_BASE.replace(/\/$/,"")+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({message:text,history:history.slice(-12),profile})});
+  const res=await fetch(API_BASE.replace(/\/$/,"")+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify({message:text,history:history.slice(0,-1).slice(-10),profile})});
   if(res.status===401) throw new Error("Login required. Backend authentication is not configured in this starter yet.");
   if(!res.ok) throw new Error("Backend error "+res.status);
   const data=await res.json(); thinking.textContent=data.reply||"No reply received."; history.push({role:"assistant",content:thinking.textContent});
